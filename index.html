@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  
+  <!-- ชื่อแอปที่แสดงบนหน้าจอหลัก -->
+  <title>Co-op Doc</title>
+  <meta name="application-name" content="Co-op Doc">
+  <meta name="apple-mobile-web-app-title" content="Co-op Doc">
+
+  <!-- ไอคอนแอป (วางไฟล์ icon.png ขนาด 512x512 px ไว้ในโฟลเดอร์เดียวกัน) -->
+  <link rel="icon" type="image/png" sizes="512x512" href="./icon.png">
+  <link rel="shortcut icon" type="image/png" href="./icon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icon.png">
+
+  <!-- ตั้งค่าให้เปิดแบบเต็มจอ (ซ่อนแถบ URL ของเบราว์เซอร์) -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="theme-color" content="#ffffff">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    /* หน้าจอโหลดระหว่างรอ GAS ตอบสนอง */
+    #loader {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background-color: #ffffff;
+      z-index: 10;
+      transition: opacity 0.3s ease;
+    }
+
+    .spinner {
+      width: 40px;
+      height: 40px;
+      border: 4px solid #e2e8f0;
+      border-top-color: #0ea5e9;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin-bottom: 12px;
+    }
+
+    .loading-text {
+      font-size: 14px;
+      color: #64748b;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* พื้นที่แสดงผล Google Apps Script */
+    iframe {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      height: 100dvh; /* รองรับความสูงหน้าจอมือถือยุคใหม่ได้แม่นยำ */
+      border: none;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- แถบหมุนโหลดข้อมูล -->
+  <div id="loader">
+    <div class="spinner"></div>
+    <div class="loading-text">กำลังโหลดระบบ...</div>
+  </div>
+
+  <!-- เปลี่ยน URL ด้านล่างเป็นลิงก์ Web App (/exec) ของคุณ -->
+  <iframe 
+    id="gas-frame"
+    src="https://script.google.com/macros/s/AKfycbwBHjUxNcYaRc0oTKbf6Ui99uHIGogV4FiZfIXYrRIuPNj8Auh9GeXRByNaRLxw4E0u2w/exec"
+    allow="camera; microphone; geolocation; clipboard-read; clipboard-write"
+    onload="hideLoader()">
+  </iframe>
+
+  <script>
+    function hideLoader() {
+      const loader = document.getElementById('loader');
+      if (loader) {
+        loader.style.opacity = '0';
+        setTimeout(() => loader.style.display = 'none', 300);
+      }
+    }
+  </script>
+
+</body>
+</html>
